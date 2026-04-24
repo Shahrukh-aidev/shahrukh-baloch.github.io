@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shahrukh Baloch — AI/ML & Full-Stack Developer</title>
+<meta name="description" content="Shahrukh Baloch — 2nd Year CS Student at Sukkur IBA. Building AI products and full-stack systems. Shipped HAQ, Downlynk, RecruitPro."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #080b10;
+    --bg2:     #0d1117;
+    --surface: #111620;
+    --border:  #1e2535;
+    --accent:  #4f8ef7;
+    --accent2: #7c5cfc;
+    --green:   #22c55e;
+    --text:    #e8eaf0;
+    --muted:   #6b7280;
+    --mono:    'DM Mono', monospace;
+    --sans:    'DM Sans', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform .1s, width .2s, height .2s, background .2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid rgba(79,142,247,.4); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform .12s ease, width .2s, height .2s;
+  }
+  body:has(a:hover) .cursor { width: 14px; height: 14px; background: var(--accent2); }
+  body:has(a:hover) .cursor-ring { width: 50px; height: 50px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,11,16,.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--display); font-weight: 800; font-size: 18px;
+    color: var(--text); text-decoration: none; letter-spacing: -.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    font-family: var(--mono); letter-spacing: .5px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    padding: 8px 20px; border-radius: 8px; font-size: 13px;
+    background: transparent; border: 1px solid var(--accent);
+    color: var(--accent); cursor: pointer; font-family: var(--mono);
+    text-decoration: none; transition: all .2s;
+  }
+  .nav-cta:hover { background: rgba(79,142,247,.1); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; padding: 120px 48px 80px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(79,142,247,.06) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 20% 80%, rgba(124,92,252,.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: .3;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 28px;
+    background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.2);
+    font-family: var(--mono); font-size: 12px; color: var(--green);
+  }
+  .hero-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .6; transform: scale(.8); }
+  }
+  .hero h1 {
+    font-family: var(--display); font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 .line2 {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--muted); max-width: 520px;
+    line-height: 1.75; margin-bottom: 40px;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn-primary {
+    padding: 13px 28px; border-radius: 10px; font-size: 14px;
+    background: var(--accent); color: #fff; border: none;
+    cursor: pointer; font-family: var(--sans); font-weight: 500;
+    text-decoration: none; transition: all .2s; display: inline-flex;
+    align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #3a7de8; transform: translateY(-2px); }
+  .btn-outline {
+    padding: 13px 28px; border-radius: 10px; font-size: 14px;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); cursor: pointer;
+    font-family: var(--sans); font-weight: 500; text-decoration: none;
+    transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+  .stat { }
+  .stat-num {
+    font-family: var(--display); font-size: 28px; font-weight: 800;
+    color: var(--text); display: block; line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-top: 4px; }
+
+  /* Section */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent);
+    opacity: .4;
+  }
+  .section-title {
+    font-family: var(--display); font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800; letter-spacing: -1px; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 15px; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+  /* About */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center; max-width: 1100px; margin: 60px auto 0;
+  }
+  .about-text p {
+    font-size: 15px; color: var(--muted); line-height: 1.85;
+    margin-bottom: 18px;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-text p .highlight { color: var(--accent); font-weight: 500; }
+  .about-cards { display: flex; flex-direction: column; gap: 14px; }
+  .about-card {
+    padding: 20px 22px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: border-color .2s, transform .2s;
+  }
+  .about-card:hover { border-color: var(--accent); transform: translateX(6px); }
+  .about-card-title {
+    font-family: var(--display); font-size: 15px; font-weight: 700;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .about-card-sub { font-size: 13px; color: var(--muted); }
+
+  /* Projects */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px; max-width: 1100px; margin: 60px auto 0;
+  }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    transform: translateY(-6px); border-color: var(--accent);
+    box-shadow: 0 20px 60px rgba(79,142,247,.12);
+  }
+  .project-thumb {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 52px; position: relative; overflow: hidden;
+  }
+  .project-thumb-1 { background: linear-gradient(135deg, #0d1117, #111a2e); }
+  .project-thumb-2 { background: linear-gradient(135deg, #0d1117, #1a1128); }
+  .project-thumb-3 { background: linear-gradient(135deg, #0d1117, #0e1f1a); }
+  .project-thumb-4 { background: linear-gradient(135deg, #0d1117, #1f1510); }
+  .project-thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(79,142,247,.08), transparent 70%);
+  }
+  .project-body { padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .project-title { font-family: var(--display); font-size: 18px; font-weight: 700; }
+  .project-badge {
+    padding: 3px 10px; border-radius: 999px; font-size: 11px;
+    font-family: var(--mono); font-weight: 500;
+  }
+  .badge-live { background: rgba(34,197,94,.1); color: var(--green); border: 1px solid rgba(34,197,94,.2); }
+  .badge-featured { background: rgba(79,142,247,.1); color: var(--accent); border: 1px solid rgba(79,142,247,.2); }
+  .badge-ai { background: rgba(124,92,252,.1); color: var(--accent2); border: 1px solid rgba(124,92,252,.2); }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-size: 11px;
+    font-family: var(--mono); background: rgba(255,255,255,.04);
+    border: 1px solid var(--border); color: var(--muted);
+  }
+  .project-links { display: flex; gap: 10px; }
+  .project-link {
+    flex: 1; padding: 9px; border-radius: 8px; font-size: 12px;
+    text-align: center; text-decoration: none; font-family: var(--mono);
+    transition: all .2s;
+  }
+  .project-link-primary {
+    background: rgba(79,142,247,.1); color: var(--accent);
+    border: 1px solid rgba(79,142,247,.2);
+  }
+  .project-link-primary:hover { background: rgba(79,142,247,.2); }
+  .project-link-secondary {
+    background: rgba(255,255,255,.03); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .project-link-secondary:hover { color: var(--text); border-color: var(--muted); }
+
+  /* Skills */
+  .skills-section { background: var(--bg2); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px; max-width: 1100px; margin: 60px auto 0;
+  }
+  .skill-category {
+    padding: 24px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .skill-cat-title {
+    font-family: var(--display); font-size: 14px; font-weight: 700;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .skill-pill {
+    padding: 4px 12px; border-radius: 6px; font-size: 12px;
+    font-family: var(--mono); background: rgba(255,255,255,.04);
+    border: 1px solid var(--border); color: var(--muted);
+    transition: all .2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Timeline / Experience */
+  .timeline { max-width: 700px; margin: 60px auto 0; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item { padding-left: 52px; position: relative; margin-bottom: 40px; }
+  .timeline-dot {
+    position: absolute; left: 8px; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot::after {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline-date { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+  .timeline-title { font-family: var(--display); font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .timeline-company { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 13px; color: var(--muted); padding: 3px 0 3px 16px;
+    position: relative; line-height: 1.6;
+  }
+  .timeline-bullets li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px;
+  }
+
+  /* Achievements */
+  .achievements-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px; max-width: 1100px; margin: 60px auto 0;
+  }
+  .achievement-card {
+    padding: 22px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: all .2s;
+  }
+  .achievement-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+  .achievement-icon { font-size: 28px; margin-bottom: 12px; }
+  .achievement-title { font-family: var(--display); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .achievement-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* Contact */
+  .contact-section {
+    text-align: center; position: relative; overflow: hidden;
+    background: var(--bg2);
+  }
+  .contact-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(79,142,247,.05), transparent);
+  }
+  .contact-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .contact-email {
+    font-family: var(--display); font-size: clamp(22px, 3vw, 36px);
+    font-weight: 800; color: var(--accent); text-decoration: none;
+    display: block; margin: 32px 0;
+    transition: color .2s;
+  }
+  .contact-email:hover { color: var(--accent2); }
+  .social-links { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
+  .social-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 10px; font-size: 13px;
+    text-decoration: none; font-family: var(--mono);
+    border: 1px solid var(--border); color: var(--muted);
+    transition: all .2s;
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Footer */
+  footer {
+    padding: 28px 48px; text-align: center;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+  footer span { color: var(--accent); }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp .7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .3s; }
+  .delay-4 { animation-delay: .4s; }
+  .delay-5 { animation-delay: .5s; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 24px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SB<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <a href="mailto:shahrukhbaloch648@gmail.com" class="nav-cta">hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <span class="hero-badge-dot"></span>
+      Available for remote internships & collaborations
+    </div>
+    <h1 class="fade-up delay-1">
+      I build AI systems<br/>
+      <span class="line2">that actually work.</span>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      <strong>Shahrukh Baloch</strong> — 2nd Year CS Student at
+      <strong>Sukkur IBA University</strong>. I work at the intersection
+      of AI/ML and full-stack development. Shipped
+      <strong>3 real products</strong> including Pakistan's first
+      AI Legal Assistant.
+    </p>
+    <div class="hero-buttons fade-up delay-3">
+      <a href="#projects" class="btn-primary">View my work →</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat">
+        <span class="stat-num">3<span>+</span></span>
+        <div class="stat-label">shipped products</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">500<span>+</span></span>
+        <div class="stat-label">linkedin connections</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4<span>+</span></span>
+        <div class="stat-label">competitions</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2<span>nd</span></span>
+        <div class="stat-label">year · 4th sem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01. about me</div>
+  <h2 class="section-title">I build things.<br/>Then I ship them.</h2>
+  <p class="section-sub">Not every student builds Pakistan's first AI Legal Assistant in their first year. Here's why I do what I do.</p>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I believe the most dangerous thing a developer can do is
+        <strong>build things no one uses.</strong> That belief pushed
+        me to ship <span class="highlight">Pakistan's first AI Legal
+        Assistant</span> during my 1st year, build a full-stack
+        recruitment platform with dual-database architecture and
+        AI integration in my 2nd year, and compete at LUMS,
+        Microsoft Imagine Cup, and PROCOM while most people my
+        age were still in their first programming course.
+      </p>
+      <p>
+        I work at the intersection of <strong>AI and full-stack
+        development</strong> — not because it's trending, but because
+        the most interesting problems live there. Computer vision,
+        LLMs, autonomous systems, real-time web applications —
+        I don't just study these, I build with them.
+      </p>
+      <p>
+        Currently in my <strong>4th semester at Sukkur IBA University</strong>,
+        actively seeking remote internships and research collaborations.
+        If you're building something that matters — let's talk.
+      </p>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="about-card-title">🎓 Education</div>
+        <div class="about-card-sub">BS Computer Science — Sukkur IBA University<br/>2024 – 2028 · 4th Semester</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">💼 Experience</div>
+        <div class="about-card-sub">Data Scientist Intern @ Codesoft<br/>Leadership Program @ Aspire Institute</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">🏆 Competitions</div>
+        <div class="about-card-sub">LUMS LCC · Microsoft Imagine Cup<br/>PROCOM Web Forces · ECS Ascend</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">📍 Location</div>
+        <div class="about-card-sub">Sukkur, Sindh, Pakistan<br/>Open to remote worldwide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--bg2);">
+  <div class="section-label">02. projects</div>
+  <h2 class="section-title">Things I've built<br/>and shipped.</h2>
+  <p class="section-sub">Real products, real users, real problems solved. Not just tutorials.</p>
+
+  <div class="projects-grid">
+
+    <!-- RecruitPro -->
+    <div class="project-card">
+      <div class="project-thumb project-thumb-1">🤖</div>
+      <div class="project-body">
+        <div class="project-top">
+          <div class="project-title">RecruitPro</div>
+          <span class="project-badge badge-ai">AI-Powered</span>
+        </div>
+        <p class="project-desc">
+          Full-stack Smart Recruitment System with dual-database architecture
+          (MySQL + MongoDB), custom NLP resume parser, and 3 AI features
+          powered by Groq's Llama 3.3. Built for Advanced DBMS class project.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Groq AI</span>
+          <span class="tag">NLP</span>
+          <span class="tag">JWT</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/shahrukh-baloch" class="project-link project-link-primary" target="_blank">GitHub →</a>
+          <a href="#" class="project-link project-link-secondary">Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HAQ -->
+    <div class="project-card">
+      <div class="project-thumb project-thumb-2">⚖️</div>
+      <div class="project-body">
+        <div class="project-top">
+          <div class="project-title">HAQ — AI Legal Assistant</div>
+          <span class="project-badge badge-featured">Pakistan's First</span>
+        </div>
+        <p class="project-desc">
+          Pakistan's first AI-powered legal assistant. Helps citizens understand
+          their legal rights, find relevant laws, and get plain-language
+          explanations of complex legal documents. Built on LLM technology.
+        </p>
+        <div class="project-tags">
+          <span class="tag">LLM</span>
+          <span class="tag">Python</span>
+          <span class="tag">RAG</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Full-Stack</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/shahrukh-baloch" class="project-link project-link-primary" target="_blank">GitHub →</a>
+          <a href="#" class="project-link project-link-secondary">Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Downlynk -->
+    <div class="project-card">
+      <div class="project-thumb project-thumb-3">⬇️</div>
+      <div class="project-body">
+        <div class="project-top">
+          <div class="project-title">Downlynk</div>
+          <span class="project-badge badge-live">Live</span>
+        </div>
+        <p class="project-desc">
+          A full-stack web application for downloading content from various
+          platforms. Features a clean UI, fast processing, and support for
+          multiple formats. Built and deployed live.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">Full-Stack</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/shahrukh-baloch" class="project-link project-link-primary" target="_blank">GitHub →</a>
+          <a href="#" class="project-link project-link-secondary">Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deaf-Blind -->
+    <div class="project-card">
+      <div class="project-thumb project-thumb-4">🤝</div>
+      <div class="project-body">
+        <div class="project-top">
+          <div class="project-title">Deaf-Blind Assistive Tech</div>
+          <span class="project-badge badge-ai">Computer Vision</span>
+        </div>
+        <p class="project-desc">
+          Assistive technology system for deaf-blind individuals using computer
+          vision and AI. Converts visual and audio information into tactile
+          feedback. Built for Microsoft Imagine Cup competition.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">AI</span>
+          <span class="tag">Hardware</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/shahrukh-baloch" class="project-link project-link-primary" target="_blank">GitHub →</a>
+          <a href="#" class="project-link project-link-secondary">Details</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label">03. skills</div>
+  <h2 class="section-title">What I work with.</h2>
+  <p class="section-sub">Tools, languages, and frameworks I've used in real projects — not just tutorials.</p>
+
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">🤖 AI / Machine Learning</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">TensorFlow</span>
+        <span class="skill-pill">Scikit-Learn</span>
+        <span class="skill-pill">Pandas</span>
+        <span class="skill-pill">NumPy</span>
+        <span class="skill-pill">Computer Vision</span>
+        <span class="skill-pill">LLMs</span>
+        <span class="skill-pill">Groq API</span>
+        <span class="skill-pill">OpenCV</span>
+        <span class="skill-pill">NLP</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">⚛️ Frontend</div>
+      <div class="skill-pills">
+        <span class="skill-pill">React.js</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">React Router</span>
+        <span class="skill-pill">Context API</span>
+        <span class="skill-pill">Axios</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">🟢 Backend</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">Express.js</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">JWT Auth</span>
+        <span class="skill-pill">Multer</span>
+        <span class="skill-pill">bcryptjs</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">🗄️ Databases</div>
+      <div class="skill-pills">
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">MongoDB</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Mongoose</span>
+        <span class="skill-pill">mysql2</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">🛠️ Tools & Other</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">GitHub</span>
+        <span class="skill-pill">C++</span>
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">C#</span>
+        <span class="skill-pill">CI/CD</span>
+        <span class="skill-pill">Linux</span>
+        <span class="skill-pill">VS Code</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">📐 CS Fundamentals</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Data Structures</span>
+        <span class="skill-pill">Algorithms</span>
+        <span class="skill-pill">OOP</span>
+        <span class="skill-pill">DBMS</span>
+        <span class="skill-pill">Computer Networks</span>
+        <span class="skill-pill">DSA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">04. experience</div>
+  <h2 class="section-title">Where I've worked<br/>and what I did.</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Aug 2025 — Present · 9 months</div>
+      <div class="timeline-title">Leadership Program</div>
+      <div class="timeline-company">Aspire Institute · Part-time · Remote</div>
+      <ul class="timeline-bullets">
+        <li>Selected for competitive leadership program focused on technology and social impact</li>
+        <li>Developing strategic thinking, team leadership, and project management skills</li>
+        <li>Collaborating with high-achieving peers from top universities across Pakistan</li>
+        <li>Building a network of future tech leaders and innovators in the Pakistani ecosystem</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jul 2025 — Aug 2025 · 2 months</div>
+      <div class="timeline-title">Data Scientist Intern</div>
+      <div class="timeline-company">Codesoft · On-site · Pakistan</div>
+      <ul class="timeline-bullets">
+        <li>Developed and deployed machine learning models for real-world data analysis using Python, Pandas, Scikit-Learn</li>
+        <li>Performed end-to-end data pipeline work including preprocessing, feature engineering, and model evaluation</li>
+        <li>Worked in a professional team environment gaining experience with industry ML workflows</li>
+        <li>Delivered analysis reports and model performance summaries to senior team members</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Aug 2024 — Present</div>
+      <div class="timeline-title">BS Computer Science</div>
+      <div class="timeline-company">Sukkur IBA University · 4th Semester</div>
+      <ul class="timeline-bullets">
+        <li>Relevant coursework: DBMS, AI, OOP, Data Structures, Computer Networks</li>
+        <li>Active member of Computer Science Society</li>
+        <li>Participated in Microsoft Imagine Cup, LUMS LCC, PROCOM Web Forces</li>
+        <li>Built 3+ real products alongside coursework</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section style="background: var(--bg2);">
+  <div class="section-label">05. achievements</div>
+  <h2 class="section-title">Competitions &<br/>milestones.</h2>
+
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-icon">🏛️</div>
+      <div class="achievement-title">LUMS LCC — Case Competition</div>
+      <div class="achievement-desc">Participated in the Law & CS competition at LUMS University Lahore. One of Pakistan's most competitive student events.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-title">Microsoft Imagine Cup 2026</div>
+      <div class="achievement-desc">Built a Deaf-Blind Assistive Technology system using computer vision and AI for Microsoft's global student competition.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">⚡</div>
+      <div class="achievement-title">PROCOM — Web Forces</div>
+      <div class="achievement-desc">Certificate of Participation at PROCOM 2026, one of Pakistan's largest university tech competitions, held at IBA Karachi.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🤖</div>
+      <div class="achievement-title">Pakistan's First AI Legal Assistant</div>
+      <div class="achievement-desc">Built HAQ — the first LLM-powered legal assistant for Pakistani citizens, helping them understand their legal rights for free.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🌐</div>
+      <div class="achievement-title">500+ LinkedIn Connections</div>
+      <div class="achievement-desc">Built a professional network of 500+ in under 2 years — developers, founders, and researchers across Pakistan and globally.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🚀</div>
+      <div class="achievement-title">ECS Ascend — Certificate</div>
+      <div class="achievement-desc">Participated and received certificate at ECS Ascend competition, demonstrating technical skills in a competitive environment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-content">
+    <div class="section-label" style="justify-content: center;">06. contact</div>
+    <h2 class="section-title">Let's build something<br/>that matters.</h2>
+    <p class="section-sub" style="margin: 0 auto;">
+      I'm actively looking for remote internships, research collaborations,
+      and ambitious projects. If you're working on something interesting —
+      I want to hear about it.
+    </p>
+    <a href="mailto:shahrukhbaloch648@gmail.com" class="contact-email">
+      shahrukhbaloch648@gmail.com
+    </a>
+    <div class="social-links">
+      <a href="https://linkedin.com/in/shahrukh-baloch" class="social-link" target="_blank">
+        💼 LinkedIn
+      </a>
+      <a href="https://github.com/shahrukh-baloch" class="social-link" target="_blank">
+        💻 GitHub
+      </a>
+      <a href="#" class="social-link">
+        🐦 Twitter/X
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Designed & built by <span>Shahrukh Baloch</span> · 2026 ·
+  BS CS @ Sukkur IBA University · Made with HTML, CSS & JavaScript
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor     = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top  = mouseY + 'px';
+  });
+
+  // Smooth ring follow
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top  = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity    = '1';
+        entry.target.style.transform  = 'translateY(0)';
+        entry.target.style.transition = 'opacity .7s ease, transform .7s ease';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-category, .timeline-item, .achievement-card, .about-card').forEach(el => {
+    el.style.opacity   = '0';
+    el.style.transform = 'translateY(24px)';
+    observer.observe(el);
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 100) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--accent)' : '';
+    });
+  });
+
+  // Typing effect in hero
+  const roles = ['AI/ML Engineer', 'Full-Stack Developer', 'Computer Vision', 'LLM Builder', 'Problem Solver'];
+  let roleIndex = 0, charIndex = 0, isDeleting = false;
+  const typingEl = document.createElement('div');
+  typingEl.style.cssText = `
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+  `;
+  typingEl.innerHTML = '<span style="color:var(--muted)">$ role =</span> <span id="typed"></span><span style="color:var(--accent);animation:blink 1s infinite">|</span>';
+
+  const style = document.createElement('style');
+  style.textContent = '@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}';
+  document.head.appendChild(style);
+
+  const heroContent = document.querySelector('.hero-content');
+  heroContent.insertBefore(typingEl, heroContent.querySelector('.hero-badge').nextSibling);
+
+  function type() {
+    const current = roles[roleIndex];
+    const typed   = document.getElementById('typed');
+    if (!typed) return;
+
+    if (isDeleting) {
+      typed.textContent = '"' + current.substring(0, charIndex - 1) + '"';
+      charIndex--;
+    } else {
+      typed.textContent = '"' + current.substring(0, charIndex + 1) + '"';
+      charIndex++;
+    }
+
+    if (!isDeleting && charIndex === current.length) {
+      setTimeout(() => { isDeleting = true; }, 1800);
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting  = false;
+      roleIndex   = (roleIndex + 1) % roles.length;
+    }
+
+    setTimeout(type, isDeleting ? 60 : 100);
+  }
+  type();
+</script>
+</body>
+</html>
